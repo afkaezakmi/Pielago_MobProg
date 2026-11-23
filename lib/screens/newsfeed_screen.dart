@@ -46,13 +46,13 @@ class _NewsFeedScreenState extends State<NewsFeedScreen> {
     Post(
       authorName: "John Joseph Cruz",
       date: 'December 2',
-      text: 'Kumusta, Jesse?',
+      text: 'Tara laro Pickleball!?',
       likes: 200,
       // TODO: Add an image file named post_image.png to assets/images/,
       // or change this path to your own image. If the file is missing,
       // the card shows a grey placeholder instead of crashing.
       avatarAsset: 'assets/images/cruz.jpg',
-      imageAsset: 'assets/images/walter_white.webp',
+      imageAsset: 'assets/images/pickleball.webp',
     ),
   ];
 

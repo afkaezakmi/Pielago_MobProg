@@ -196,7 +196,7 @@ class NewsFeedCard extends StatelessWidget {
 }
 
 // A small like, comment, or share button.
-class _ActionButton extends StatelessWidget {
+class _ActionButton extends StatefulWidget {
   const _ActionButton({
     required this.icon,
     required this.label,
@@ -208,14 +208,44 @@ class _ActionButton extends StatelessWidget {
   final VoidCallback onTap;
 
   @override
+  State<_ActionButton> createState() => _ActionButtonState();
+}
+
+class _ActionButtonState extends State<_ActionButton> {
+  bool isLiked = false;
+
+  @override
   Widget build(BuildContext context) {
+    final bool isLikeButton = widget.label == 'Like';
+
     return InkWell(
-      onTap: onTap,
+      onTap: () {
+        if (isLikeButton) {
+          setState(() {
+            isLiked = !isLiked;
+          });
+        }
+
+        widget.onTap();
+      },
       child: Row(
         children: [
-          Icon(icon, color: AppColors.black, size: 20),
+          Icon(
+            isLikeButton && isLiked
+                ? Icons.thumb_up
+                : widget.icon,
+            color: isLikeButton && isLiked
+                ? AppColors.facebookBlue
+                : AppColors.black,
+            size: 20,
+          ),
           SizedBox(width: 6.w),
-          CustomText(text: label, color: AppColors.grey),
+          CustomText(
+            text: widget.label,
+            color: isLikeButton && isLiked
+                ? AppColors.facebookBlue
+                : AppColors.grey,
+          ),
         ],
       ),
     );
