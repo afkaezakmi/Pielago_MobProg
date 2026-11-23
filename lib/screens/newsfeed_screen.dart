@@ -37,7 +37,7 @@ class _NewsFeedScreenState extends State<NewsFeedScreen> {
   final List<Post> _posts = [
     Post(
       authorName: 'Jhon Kelly Pielago',
-      date: 'October 11',
+      date: 'November 23',
       text: 'Grabe traffic sabayan pa ng mga kamote sa daan!',
       likes: 100,
       avatarAsset: 'assets/images/profile_image.jpg',
